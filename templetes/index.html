@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Quality Prediction and Analysis</title>
+  <style>
+    :root {
+      --red-dark: #5c0a14;
+      --red: #9b111e;
+      --red-light: #c62a3a;
+      --gold: #d4af37;
+      --gold-light: #f4d97a;
+      --cream: #fff9ea;
+      --text: #3a0d12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--red) 0%, var(--red-dark) 70%);
+    }
+    .card {
+      max-width: 760px;
+      margin: auto;
+      background: var(--cream);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+    }
+    .header {
+      text-align: center;
+      padding: 30px 24px 24px;
+      color: var(--gold-light);
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      border-bottom: 4px solid var(--gold);
+    }
+    .header .drop { font-size: 42px; line-height: 1; }
+    .header h1 {
+      margin: 8px 0 6px;
+      font-size: 28px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .header p { margin: 0; color: #f3dfb0; font-size: 14px; }
+    .body { padding: 28px; }
+    .intro { margin: 0 0 20px; font-size: 14px; color: #6b2a30; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      border: 2px solid #e6d29a;
+      border-radius: 8px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, .3);
+    }
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--red-dark);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 2px solid var(--red-dark);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(92, 10, 20, .35);
+    }
+    .result {
+      margin-top: 26px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 12px;
+      font-size: 20px;
+    }
+    .result .icon { font-size: 34px; display: block; margin-bottom: 4px; }
+    .result .prob { display: block; margin-top: 6px; font-size: 15px; }
+    .good { background: #fff3c4; color: #5c4400; border: 2px solid var(--gold); }
+    .bad  { background: #fde3e5; color: var(--red-dark); border: 2px solid var(--red-light); }
+    .note {
+      margin: 22px 0 0;
+      font-size: 12px;
+      text-align: center;
+      color: #8a5a5f;
+    }
+    .note strong { color: var(--red); }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="drop">💧</div>
+      <h1>Water Quality Prediction</h1>
+      <p>AI &amp; Machine Learning Potability Analysis</p>
+    </div>
+
+    <div class="body">
+      <p class="intro">
+        Enter the water test values below to check whether the water is potable.
+        Blank fields are filled with typical dataset values.
+      </p>
+
+      <form method="POST" action="/predict">
+        <div class="grid">
+          {% for f in features %}
+          <div>
+            <label for="{{ f }}">{{ f }}</label>
+            <input type="number" step="any" id="{{ f }}" name="{{ f }}" value="{{ values.get(f, '') }}">
+          </div>
+          {% endfor %}
+        </div>
+        <button type="submit">Analyze Water</button>
+      </form>
+
+      {% if result %}
+      <div class="result {{ 'good' if result.potable else 'bad' }}">
+        <span class="icon">{{ '✔' if result.potable else '✖' }}</span>
+        <strong>{{ result.label }}</strong>
+        <span class="prob">Probability of being potable: {{ result.probability }}%</span>
+      </div>
+      {% endif %}
+
+      <p class="note">
+        Model: <strong>Random Forest</strong> &middot;
+        Test accuracy: <strong>{{ (accuracy * 100) | round(1) }}%</strong>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

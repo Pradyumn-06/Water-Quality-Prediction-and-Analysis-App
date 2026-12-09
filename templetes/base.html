@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Water Quality Predictor{% endblock %}</title>
+<style>
+:root { --bg:#f4f8fb; --card:#fff; --text:#1d2b36; --muted:#5d6f7d; --blue:#1f6fb2; --green:#2e9e5b; --red:#c9473d; --line:#dbe4eb; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--text); }
+header { background:linear-gradient(135deg,#1f6fb2,#2aa6c9); color:#fff; padding:28px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.7rem; }
+header p { margin:0; opacity:.9; }
+main { max-width:1000px; margin:20px auto; padding:0 16px; display:grid; gap:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; }
+h2 { margin:0 0 12px; font-size:1.15rem; color:var(--blue); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:3px; }
+input, select { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font-size:.95rem; }
+button { margin-top:14px; padding:10px 22px; background:var(--blue); color:#fff; border:0; border-radius:6px; font-size:1rem; cursor:pointer; }
+button:hover { background:#17588f; }
+.bar { background:#e6edf2; border-radius:6px; height:14px; overflow:hidden; }
+.bar > div { height:100%; background:var(--blue); }
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+th { background:#eef3f8; }
+.result { margin-top:16px; padding:14px; border-radius:8px; font-size:1.1rem; font-weight:600; }
+.ok { background:#e6f5ec; color:var(--green); }
+.bad { background:#fbe9e7; color:var(--red); }
+.row { display:grid; grid-template-columns:140px 1fr 56px; gap:8px; align-items:center; margin:5px 0; font-size:.88rem; }
+.note { font-size:.8rem; color:var(--muted); margin-top:10px; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Water Quality Prediction &amp; Analysis</h1>
+  <p>AI/ML model trained on water_potability.csv</p>
+</header>
+<main>
+  {% block content %}{% endblock %}
+  <p class="note">Educational model only - not a substitute for laboratory testing.</p>
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>
